@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UK/Ireland CV Builder</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @page { size: A4; margin: 12mm; }
+    html, body { margin: 0; padding: 0; background: #f1f5f9; font-family: Arial, Helvetica, sans-serif; color: #0f172a; }
+    .a4-page { width: 210mm; min-height: 297mm; background: white; margin: 0 auto; box-sizing: border-box; }
+    .input, .textarea, .select {
+      width: 100%; border: 1px solid #cbd5e1; border-radius: 12px; padding: 10px 12px; font-size: 14px; outline: none;
+    }
+    .textarea { min-height: 96px; resize: vertical; }
+    .btn {
+      border: 1px solid #cbd5e1; background: white; border-radius: 12px; padding: 10px 14px; font-size: 14px; cursor: pointer;
+    }
+    .btn-primary { background: #0f172a; color: white; border-color: #0f172a; }
+    .chip { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11px; margin: 0 8px 8px 0; }
+    .section-title { font-size: 11px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; padding-bottom: 4px; display: inline-block; }
+    .layout-classic .section-title { border-bottom: 2px solid #0f172a; color: #0f172a; }
+    .layout-modern .section-title { border-bottom: 2px solid #1d4ed8; color: #1d4ed8; }
+    .layout-minimal .section-title { border-bottom: 1px solid #262626; color: #111827; }
+    .layout-classic .chip { background: #f1f5f9; color: #334155; }
+    .layout-modern .chip { background: #eff6ff; color: #1d4ed8; }
+    .layout-minimal .chip { background: #f5f5f5; color: #404040; }
+    .hidden-print { display: block; }
+    .skill-bullets li, .list-bullets li { margin-bottom: 4px; }
+    @media print {
+      body { background: white; }
+      .hidden-print { display: none !important; }
+      .app-shell { display: block !important; }
+      .preview-wrap { padding: 0 !important; background: white !important; }
+      .a4-page { box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell max-w-7xl mx-auto p-4 md:p-6 grid grid-cols-1 xl:grid-cols-[380px_1fr] gap-6">
+    <div class="hidden-print space-y-4">
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200 flex items-start justify-between gap-4">
+        <div>
+          <h1 class="text-2xl font-bold">UK/Ireland CV Builder</h1>
+          <p class="text-sm text-slate-600 mt-1">Editable, printable, and built around common UK/Ireland CV conventions.</p>
+        </div>
+        <button id="toggleSettings" class="btn" title="Settings">⚙</button>
+      </div>
+
+      <div id="settingsPanel" class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200 hidden">
+        <label class="block text-sm font-semibold mb-2">CV style</label>
+        <select id="layoutSelect" class="select">
+          <option value="modern">Modern</option>
+          <option value="classic">Classic</option>
+          <option value="minimal">Minimal</option>
+        </select>
+        <p class="text-xs text-slate-500 mt-2">Modern keeps your current layout. Classic and Minimal switch to different popular recruiter-friendly layouts.</p>
+      </div>
+
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200 space-y-3">
+        <h2 class="font-semibold">Personal Details</h2>
+        <input id="fullName" class="input" value="Your Full Name" placeholder="Full name" />
+        <input id="title" class="input" value="Computer Science Student | Data Entry & Administrative Support" placeholder="Professional title" />
+        <input id="phone" class="input" value="+353 00 000 0000" placeholder="Phone" />
+        <input id="email" class="input" value="youremail@example.com" placeholder="Email" />
+        <input id="location" class="input" value="Dublin, Ireland" placeholder="Location" />
+        <input id="linkedin" class="input" value="linkedin.com/in/yourname" placeholder="LinkedIn" />
+      </div>
+
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200 space-y-3">
+        <h2 class="font-semibold">Profile</h2>
+        <textarea id="profile" class="textarea">Detail-oriented and reliable 2nd-year Associate Degree in Computer Science student with strong skills in fast and accurate typing, data entry, Excel, Microsoft Office, database systems, and administrative support. Experienced in handling information carefully, maintaining confidentiality, and completing tasks with accuracy and efficiency. Seeking a data entry, administrative, or office support role.</textarea>
+      </div>
+
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200 space-y-3">
+        <h2 class="font-semibold">Skills</h2>
+        <textarea id="skills" class="textarea">Fast and accurate typing
+Data entry and record management
+Microsoft Excel, Word, and Office
+Spreadsheet formatting, sorting, and data cleaning
+Database / CRM system use
+Attention to detail
+Written communication
+Time management and task prioritisation
+Confidential handling of sensitive information
+General administrative support</textarea>
+      </div>
+
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200 space-y-3">
+        <h2 class="font-semibold">Education</h2>
+        <textarea id="education" class="textarea">Associate Degree in Computer Science | College Name | Expected completion: 2027 | 2nd Year. Relevant modules: Databases, Information Systems, Data Management, Office Productivity Tools</textarea>
+      </div>
+
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200 space-y-3">
+        <h2 class="font-semibold">Experience</h2>
+        <textarea id="experience" class="textarea">Student Database Project | College Project | 2025 - Present | Entered, updated, and organised data accurately in a structured database.; Reviewed records for errors and ensured consistency in formatting.; Used spreadsheet tools to sort, filter, and manage information.
+
+Excel and Data Management Coursework | Academic Work | 2024 - Present | Used Microsoft Excel to organise, format, and analyse data sets.; Applied formulas, sorting, filtering, and table formatting for record management.; Maintained accuracy and attention to detail while working to deadlines.</textarea>
+        <p class="text-xs text-slate-500">Format each role as: Role | Company/Context | Date | Bullet 1; Bullet 2; Bullet 3</p>
+      </div>
+
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200 space-y-3">
+        <h2 class="font-semibold">Additional Information</h2>
+        <textarea id="additional" class="textarea">Quick to learn new software and office systems
+Able to work independently and manage time effectively
+Committed to accuracy, reliability, and confidentiality</textarea>
+      </div>
+
+      <div class="flex gap-3">
+        <button id="savePdf" class="btn btn-primary flex-1">Download / Save as A4 PDF</button>
+        <button id="resetData" class="btn">Reset</button>
+      </div>
+    </div>
+
+    <div class="preview-wrap bg-slate-200/60 rounded-[32px] p-3 overflow-auto">
+      <div id="cvPage" class="a4-page rounded-[24px] shadow-xl border border-slate-200 p-8 layout-modern"></div>
+    </div>
+  </div>
+
+  <script>
+    const defaults = {
+      layout: 'modern',
+      fullName: 'Your Full Name',
+      title: 'Computer Science Student | Data Entry & Administrative Support',
+      phone: '+353 00 000 0000',
+      email: 'youremail@example.com',
+      location: 'Dublin, Ireland',
+      linkedin: 'linkedin.com/in/yourname',
+      profile: 'Detail-oriented and reliable 2nd-year Associate Degree in Computer Science student with strong skills in fast and accurate typing, data entry, Excel, Microsoft Office, database systems, and administrative support. Experienced in handling information carefully, maintaining confidentiality, and completing tasks with accuracy and efficiency. Seeking a data entry, administrative, or office support role.',
+      skills: 'Fast and accurate typing\nData entry and record management\nMicrosoft Excel, Word, and Office\nSpreadsheet formatting, sorting, and data cleaning\nDatabase / CRM system use\nAttention to detail\nWritten communication\nTime management and task prioritisation\nConfidential handling of sensitive information\nGeneral administrative support',
+      education: 'Associate Degree in Computer Science | College Name | Expected completion: 2027 | 2nd Year. Relevant modules: Databases, Information Systems, Data Management, Office Productivity Tools',
+      experience: 'Student Database Project | College Project | 2025 - Present | Entered, updated, and organised data accurately in a structured database.; Reviewed records for errors and ensured consistency in formatting.; Used spreadsheet tools to sort, filter, and manage information.\n\nExcel and Data Management Coursework | Academic Work | 2024 - Present | Used Microsoft Excel to organise, format, and analyse data sets.; Applied formulas, sorting, filtering, and table formatting for record management.; Maintained accuracy and attention to detail while working to deadlines.',
+      additional: 'Quick to learn new software and office systems\nAble to work independently and manage time effectively\nCommitted to accuracy, reliability, and confidentiality'
+    };
+
+    const ids = ['fullName','title','phone','email','location','linkedin','profile','skills','education','experience','additional','layoutSelect'];
+    const getValue = (id) => document.getElementById(id).value.trim();
+    const getLines = (value) => value.split('\n').map(s => s.trim()).filter(Boolean);
+    const escapeHtml = (str) => str.replace(/[&<>\"]/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[m]));
+
+    function parseEducation(text) {
+      return text.split('\n').map(line => line.trim()).filter(Boolean).map(line => {
+        const [qualification = '', school = '', date = '', details = ''] = line.split('|').map(s => s.trim());
+        return { qualification, school, date, details };
+      });
+    }
+
+    function parseExperience(text) {
+      return text.split('\n\n').map(block => block.trim()).filter(Boolean).map(block => {
+        const [role = '', company = '', date = '', bulletsRaw = ''] = block.split('|').map(s => s.trim());
+        const bullets = bulletsRaw.split(';').map(s => s.trim()).filter(Boolean);
+        return { role, company, date, bullets };
+      });
+    }
+
+    function renderModern(data) {
+      const skills = getLines(data.skills).map(s => `<span class="chip">${escapeHtml(s)}</span>`).join('');
+      const education = parseEducation(data.education).map(item => `
+        <div class="mb-3">
+          <h4 class="text-[13px] font-bold">${escapeHtml(item.qualification)}</h4>
+          <p class="text-[12px] text-slate-600">${escapeHtml(item.school)}</p>
+          <p class="text-[11px] text-slate-500">${escapeHtml(item.date)}</p>
+          <p class="mt-1 text-[12px] leading-5">${escapeHtml(item.details)}</p>
+        </div>`).join('');
+      const experience = parseExperience(data.experience).map(item => `
+        <div class="mb-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h4 class="text-[13px] font-bold">${escapeHtml(item.role)}</h4>
+              <p class="text-[12px] text-slate-600">${escapeHtml(item.company)}</p>
+            </div>
+            <p class="text-[11px] text-slate-500">${escapeHtml(item.date)}</p>
+          </div>
+          <ul class="list-disc pl-4 mt-2 text-[12px] leading-5 list-bullets">${item.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join('')}</ul>
+        </div>`).join('');
+      const additional = getLines(data.additional).map(i => `<li>${escapeHtml(i)}</li>`).join('');
+
+      return `
+        <div class="h-full layout-modern">
+          <header class="border-b border-slate-200 pb-4">
+            <h1 class="text-3xl font-bold tracking-tight text-blue-700">${escapeHtml(data.fullName)}</h1>
+            <p class="mt-1 text-sm font-medium text-slate-600">${escapeHtml(data.title)}</p>
+            <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-slate-600">
+              <span>${escapeHtml(data.phone)}</span><span>${escapeHtml(data.email)}</span><span>${escapeHtml(data.location)}</span><span>${escapeHtml(data.linkedin)}</span>
+            </div>
+          </header>
+          <main class="grid grid-cols-[1.15fr_0.85fr] gap-6 pt-4">
+            <section>
+              <div class="mb-2 mt-1"><h3 class="section-title">Profile</h3></div>
+              <p class="text-[13px] leading-5">${escapeHtml(data.profile)}</p>
+              <div class="mb-2 mt-4"><h3 class="section-title">Experience</h3></div>
+              ${experience}
+            </section>
+            <aside>
+              <div class="mb-2 mt-1"><h3 class="section-title">Skills</h3></div>
+              <div class="mb-3">${skills}</div>
+              <div class="mb-2 mt-4"><h3 class="section-title">Education</h3></div>
+              ${education}
+              <div class="mb-2 mt-4"><h3 class="section-title">Additional Information</h3></div>
+              <ul class="list-disc pl-4 text-[12px] leading-5 list-bullets">${additional}</ul>
+            </aside>
+          </main>
+        </div>`;
+    }
+
+    function renderClassic(data) {
+      const skills = getLines(data.skills).map(s => `<li>${escapeHtml(s)}</li>`).join('');
+      const education = parseEducation(data.education).map(item => `
+        <div class="mb-4">
+          <div class="flex justify-between gap-3">
+            <div>
+              <h4 class="text-[13px] font-bold">${escapeHtml(item.qualification)}</h4>
+              <p class="text-[12px] text-slate-700">${escapeHtml(item.school)}</p>
+            </div>
+            <p class="text-[11px] text-slate-500">${escapeHtml(item.date)}</p>
+          </div>
+          <p class="mt-1 text-[12px] leading-5">${escapeHtml(item.details)}</p>
+        </div>`).join('');
+      const experience = parseExperience(data.experience).map(item => `
+        <div class="mb-4">
+          <div class="flex justify-between gap-3 border-b border-slate-200 pb-1">
+            <div>
+              <h4 class="text-[13px] font-bold">${escapeHtml(item.role)}</h4>
+              <p class="text-[12px] text-slate-700">${escapeHtml(item.company)}</p>
+            </div>
+            <p class="text-[11px] text-slate-500">${escapeHtml(item.date)}</p>
+          </div>
+          <ul class="list-disc pl-4 mt-2 text-[12px] leading-5 list-bullets">${item.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join('')}</ul>
+        </div>`).join('');
+      const additional = getLines(data.additional).map(i => `<li>${escapeHtml(i)}</li>`).join('');
+
+      return `
+        <div class="h-full layout-classic">
+          <header class="text-center border-b-2 border-slate-900 pb-4">
+            <h1 class="text-[30px] font-bold tracking-[0.08em] uppercase text-slate-900">${escapeHtml(data.fullName)}</h1>
+            <p class="mt-2 text-[13px] text-slate-700">${escapeHtml(data.title)}</p>
+            <p class="mt-3 text-[12px] text-slate-600">${escapeHtml(data.phone)}  |  ${escapeHtml(data.email)}  |  ${escapeHtml(data.location)}  |  ${escapeHtml(data.linkedin)}</p>
+          </header>
+          <main class="pt-4 text-slate-900">
+            <section>
+              <div class="mb-2"><h3 class="section-title">Personal Profile</h3></div>
+              <p class="text-[13px] leading-6">${escapeHtml(data.profile)}</p>
+            </section>
+            <section class="mt-4">
+              <div class="mb-2"><h3 class="section-title">Education</h3></div>
+              ${education}
+            </section>
+            <section class="mt-4">
+              <div class="mb-2"><h3 class="section-title">Relevant Experience</h3></div>
+              ${experience}
+            </section>
+            <section class="mt-4 grid grid-cols-2 gap-8">
+              <div>
+                <div class="mb-2"><h3 class="section-title">Key Skills</h3></div>
+                <ul class="list-disc pl-4 text-[12px] leading-5 skill-bullets">${skills}</ul>
+              </div>
+              <div>
+                <div class="mb-2"><h3 class="section-title">Additional Information</h3></div>
+                <ul class="list-disc pl-4 text-[12px] leading-5 list-bullets">${additional}</ul>
+              </div>
+            </section>
+          </main>
+        </div>`;
+    }
+
+    function renderMinimal(data) {
+      const skills = getLines(data.skills).map(s => `<div class="text-[12px] py-1 border-b border-neutral-200">${escapeHtml(s)}</div>`).join('');
+      const education = parseEducation(data.education).map(item => `
+        <div class="mb-4">
+          <h4 class="text-[13px] font-semibold">${escapeHtml(item.qualification)}</h4>
+          <div class="mt-1 text-[12px] text-neutral-600">${escapeHtml(item.school)} · ${escapeHtml(item.date)}</div>
+          <p class="mt-1 text-[12px] leading-5">${escapeHtml(item.details)}</p>
+        </div>`).join('');
+      const experience = parseExperience(data.experience).map(item => `
+        <div class="mb-5">
+          <div class="flex justify-between gap-3 items-baseline">
+            <h4 class="text-[14px] font-semibold">${escapeHtml(item.role)}</h4>
+            <span class="text-[11px] text-neutral-500">${escapeHtml(item.date)}</span>
+          </div>
+          <div class="text-[12px] text-neutral-600 mt-1">${escapeHtml(item.company)}</div>
+          <ul class="mt-2 text-[12px] leading-5 list-bullets">${item.bullets.map(b => `<li>— ${escapeHtml(b)}</li>`).join('')}</ul>
+        </div>`).join('');
+      const additional = getLines(data.additional).map(i => `<div class="text-[12px] py-1 border-b border-neutral-200">${escapeHtml(i)}</div>`).join('');
+
+      return `
+        <div class="h-full layout-minimal">
+          <main class="grid grid-cols-[0.72fr_1.28fr] h-full">
+            <aside class="pr-6 border-r border-neutral-200">
+              <h1 class="text-[28px] font-semibold leading-tight text-neutral-900">${escapeHtml(data.fullName)}</h1>
+              <p class="mt-2 text-[13px] text-neutral-600">${escapeHtml(data.title)}</p>
+
+              <div class="mt-6">
+                <h3 class="section-title">Contact</h3>
+                <div class="mt-3 space-y-2 text-[12px] text-neutral-700">
+                  <div>${escapeHtml(data.phone)}</div>
+                  <div>${escapeHtml(data.email)}</div>
+                  <div>${escapeHtml(data.location)}</div>
+                  <div>${escapeHtml(data.linkedin)}</div>
+                </div>
+              </div>
+
+              <div class="mt-6">
+                <h3 class="section-title">Skills</h3>
+                <div class="mt-3">${skills}</div>
+              </div>
+
+              <div class="mt-6">
+                <h3 class="section-title">Additional</h3>
+                <div class="mt-3">${additional}</div>
+              </div>
+            </aside>
+
+            <section class="pl-6">
+              <div>
+                <h3 class="section-title">Profile</h3>
+                <p class="mt-3 text-[13px] leading-6">${escapeHtml(data.profile)}</p>
+              </div>
+
+              <div class="mt-6">
+                <h3 class="section-title">Experience</h3>
+                <div class="mt-3">${experience}</div>
+              </div>
+
+              <div class="mt-6">
+                <h3 class="section-title">Education</h3>
+                <div class="mt-3">${education}</div>
+              </div>
+            </section>
+          </main>
+        </div>`;
+    }
+
+    function getFormData() {
+      return {
+        layout: getValue('layoutSelect') || 'modern',
+        fullName: getValue('fullName'),
+        title: getValue('title'),
+        phone: getValue('phone'),
+        email: getValue('email'),
+        location: getValue('location'),
+        linkedin: getValue('linkedin'),
+        profile: getValue('profile'),
+        skills: document.getElementById('skills').value,
+        education: document.getElementById('education').value,
+        experience: document.getElementById('experience').value,
+        additional: document.getElementById('additional').value,
+      };
+    }
+
+    function renderCV() {
+      const data = getFormData();
+      const page = document.getElementById('cvPage');
+      page.className = 'a4-page rounded-[24px] shadow-xl border border-slate-200 p-8';
+      if (data.layout === 'classic') {
+        page.innerHTML = renderClassic(data);
+      } else if (data.layout === 'minimal') {
+        page.innerHTML = renderMinimal(data);
+      } else {
+        page.innerHTML = renderModern(data);
+      }
+      localStorage.setItem('cv-builder-static', JSON.stringify(data));
+    }
+
+    function loadSaved() {
+      const saved = localStorage.getItem('cv-builder-static');
+      const data = saved ? { ...defaults, ...JSON.parse(saved) } : defaults;
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (id === 'layoutSelect') el.value = data.layout;
+        else el.value = data[id] || '';
+      });
+      renderCV();
+    }
+
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', renderCV);
+      el.addEventListener('change', renderCV);
+    });
+
+    document.getElementById('toggleSettings').addEventListener('click', () => {
+      document.getElementById('settingsPanel').classList.toggle('hidden');
+    });
+
+    document.getElementById('savePdf').addEventListener('click', () => window.print());
+    document.getElementById('resetData').addEventListener('click', () => {
+      localStorage.removeItem('cv-builder-static');
+      Object.entries(defaults).forEach(([key, value]) => {
+        const el = document.getElementById(key === 'layout' ? 'layoutSelect' : key);
+        if (el) el.value = value;
+      });
+      renderCV();
+    });
+
+    loadSaved();
+  </script>
+</body>
+</html>
